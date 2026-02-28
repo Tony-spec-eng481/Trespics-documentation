@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMS · academic documentation (styled)</title>
+  <link rel="stylesheet" href="index.css" />
+  <!-- end of document.css -->
+</head>
+<body>
+  <!-- cover page section (semantic) -->
+  <header class="cover" id="top">
+    <div class="cover-content">
+      <p class="uni-name">TRESPICS UNIVERSITY</p>
+      <h1>LEARNING MANAGEMENT SYSTEM (LMS)</h1>
+      <div class="student-details">
+        <p><span class="label">Project Title:</span> Learning Management System (LMS)</p>
+        <p><span class="label">Project Type:</span> Full-Stack Web Application</p>
+        <p><span class="label">Prepared By:</span> John Warui</p>
+        <p><span class="label">Role:</span> Software Developer</p>
+        <p><span class="label">Version:</span> v1.0.0</p>
+        <p><span class="label">Documentation Version:</span> v1.0</p>
+        <p><span class="label">Date:</span> March 2026</p>
+        <p><span class="label">Technology Stack:</span> React/Vite (Monorepo), Node.js, Express, PostgreSQL (Supabase), Agora</p>
+        <p><span class="label">Project Status:</span> Development</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- main documentation, each section corresponds to the project doc -->
+  <main class="documentation">
+    <!-- 1. Introduction -->
+    <section id="introduction">
+      <h2>1. Introduction</h2>
+      <p>This document provides a complete academic and technical overview of the Learning Management System (LMS). The LMS facilitates digital learning by providing structured course delivery, assessment management, student enrollment, and administrative control within an educational institution.</p>
+      <p>The objective of this documentation is to explain system requirements, architectural decisions, database design, implementation details, security mechanisms, testing strategy, and deployment model.</p>
+    </section>
+
+    <!-- 2. Problem Statement -->
+    <section id="problem-statement">
+      <h2>2. Problem Statement</h2>
+      <p>Traditional learning environments face challenges such as:</p>
+      <ul>
+        <li>Manual record keeping</li>
+        <li>Limited accessibility to learning materials</li>
+        <li>Inefficient communication between students and instructors</li>
+        <li>Lack of centralized academic data management</li>
+      </ul>
+      <p>The LMS addresses these issues by providing a secure, web-based platform where students, lecturers, and administrators interact within a controlled and scalable environment.</p>
+    </section>
+
+    <!-- 3. System Objectives -->
+    <section id="objectives">
+      <h2>3. System Objectives</h2>
+      <ul>
+        <li>Providing secure user authentication and authorization</li>
+        <li>Managing courses and enrollments efficiently</li>
+        <li>Allowing assignment submission and grading</li>
+        <li>Supporting administrative oversight and reporting</li>
+        <li>Ensuring scalability and data integrity</li>
+      </ul>
+    </section>
+
+    <!-- 4. Scope of the System -->
+    <section id="scope">
+      <h2>4. Scope of the System</h2>
+      <h3>4.1 Target users</h3>
+      <ul>
+        <li><strong>Students:</strong> access courses in the student portal, submit assignments, view progress, and join live classes.</li>
+        <li><strong>Lecturers/Instructors:</strong> create course content/topics, manage assignments, grade submissions, and host live classes in the teacher portal.</li>
+        <li><strong>Administrators:</strong> oversee users, programs, departments, and system settings in the admin portal.</li>
+      </ul>
+      <h3>4.2 Key modules</h3>
+      <ul>
+        <li>Authentication and authorization (JWT)</li>
+        <li>Monorepo Web Applications (Student, Teacher, Admin portals)</li>
+        <li>Course, Unit, and Topic management</li>
+        <li>Enrollment and Progress tracking</li>
+        <li>Live Virtual Classes (via Agora RTC/Daily.co)</li>
+        <li>Assignment and submission workflows</li>
+        <li>Grading and feedback</li>
+      </ul>
+    </section>
+
+    <!-- 5. System Architecture -->
+    <section id="architecture">
+      <h2>5. System Architecture</h2>
+      <p>The system follows a modular, distributed architecture:</p>
+      <ul>
+        <li><strong>Presentation Layer:</strong> React SPAs in a Turborepo/pnpm workspace monorepo (Student, Teacher, Admin apps).</li>
+        <li><strong>Application Layer:</strong> Node.js, Express.js REST API.</li>
+        <li><strong>Data Layer:</strong> PostgreSQL hosted on Supabase, with Google Cloud Storage for media integration.</li>
+        <li><strong>Real-time Services:</strong> Agora RTC / Daily.co for live video classes.</li>
+      </ul>
+      <p>This architecture supports high scalability, modular deployment, and rich real-time features.</p>
+
+      <h3>5.1 Architecture diagram (realistic representation)</h3>
+      <div class="diagram-container">
+        <div class="mermaid graph-lr">
+          <pre>
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   Student App   │     │   Teacher App   │     │    Admin App    │
+│    (React/Vite) │     │    (React/Vite) │     │    (React/Vite) │
+└────────┬────────┘     └────────┬────────┘     └────────┬────────┘
+         │                       │                       │
+         │       HTTPS/REST       │       HTTPS/REST      │
+         └───────────────────────┼───────────────────────┘
+                                 │
+                                 ▼
+                        ┌─────────────────┐
+                        │  Express.js API │
+                        │   (Node.js)     │
+                        └────────┬────────┘
+                                 │
+                    ┌────────────┼────────────────┐
+                    │            │                │
+                    ▼            ▼                ▼
+        ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+        │   PostgreSQL    │  │  GCP Storage    │  │  Agora / WebRTC │
+        │   (Supabase)    │  │  (files/media)  │  │  video streams  │
+        └─────────────────┘  └─────────────────┘  └─────────────────┘
+               ▲                                       ▲
+               │                                       │
+               └────────────── (indirect) ─────────────┘
+          </pre>
+        </div>
+      </div>
+
+      <h3>5.2 Technology stack</h3>
+      <ul>
+        <li><strong>Frontend:</strong> React, Vite, Tailwind CSS, Axios, React Router, pnpm workspaces, Agora Web SDK, Daily JS.</li>
+        <li><strong>Backend:</strong> Node.js, Express.js, JWT (jsonwebtoken), @google-cloud/storage.</li>
+        <li><strong>Database:</strong> PostgreSQL (Supabase)</li>
+        <li><strong>Video Conferencing:</strong> Agora SDK / Daily.co.</li>
+      </ul>
+    </section>
+
+    <!-- 6. Functional Requirements -->
+    <section id="functional">
+      <h2>6. Functional Requirements</h2>
+      <h3>6.1 Authentication and user management</h3>
+      <ul>
+        <li>Users must register or be provisioned by an administrator.</li>
+        <li>Users must log in using secure credentials.</li>
+        <li>Role-based access control must restrict access to features by role.</li>
+        <li>System must support session/token expiry and logout.</li>
+      </ul>
+      <h3>6.2 Courses and enrollment</h3>
+      <ul>
+        <li>Admins or lecturers create and manage courses.</li>
+        <li>Students enroll in courses (self-enroll or admin-enroll).</li>
+        <li>Lecturers can view enrolled students.</li>
+      </ul>
+      <h3>6.3 Assignments, submissions, and grading</h3>
+      <ul>
+        <li>Lecturers create assignments with due dates and instructions.</li>
+        <li>Students submit assignments (file upload and/or text response).</li>
+        <li>Lecturers grade submissions and provide feedback.</li>
+        <li>Students view grades and feedback.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Non-Functional Requirements -->
+    <section id="non-functional">
+      <h2>7. Non-Functional Requirements</h2>
+      <ul>
+        <li><strong>Security:</strong> hashed passwords, token-based auth, least-privilege access</li>
+        <li><strong>Performance:</strong> API endpoints respond within acceptable time under expected load</li>
+        <li><strong>Reliability:</strong> backup and disaster recovery plan for database</li>
+        <li><strong>Scalability:</strong> ability to add users/courses without major redesign</li>
+        <li><strong>Usability:</strong> responsive UI, clear navigation, accessible forms</li>
+        <li><strong>Maintainability:</strong> modular architecture, documented APIs, tests</li>
+      </ul>
+    </section>
+
+    <!-- 8. Database Design -->
+    <section id="database">
+      <h2>8. Database Design</h2>
+      <p>The database uses relational modeling principles. Primary keys are implemented using UUIDs to enhance security and uniqueness. Foreign key constraints maintain referential integrity across tables.</p>
+      <h3>8.1 Core entities</h3>
+      <ul>
+        <li><strong>Users:</strong> authentication details and role</li>
+        <li><strong>Courses:</strong> course metadata</li>
+        <li><strong>Enrollments:</strong> association between students and courses</li>
+        <li><strong>Assignments:</strong> coursework definitions</li>
+        <li><strong>Submissions:</strong> student submissions, grades, and feedback</li>
+        <li><strong>Payments:</strong> financial transactions</li>
+      </ul>
+      <h3>8.2 Entity Relationship Diagram (ERD) — styled realistic</h3>
+      <div class="mermaid">
+        <pre>
+┌─────────────┐         ┌──────────────┐         ┌─────────────┐
+│   USERS     │         │   COURSES    │         │   UNITS     │
+├─────────────┤         ├──────────────┤         ├─────────────┤
+│ id (PK)     │         │ id (PK)      │         │ id (PK)     │
+│ name        │         │ title        │         │ title       │
+│ email       │         │ short_code   │         │ short_code  │
+│ role        │         │ status       │         └──────┬──────┘
+│ is_verified │         └──────────────┘                │
+└──────┬──────┘                                         │
+       │                                                 │
+       │ 1│                                              │ contains
+       ▼                                                 │
+┌──────────────┐         ┌──────────────┐         ┌──────▼──────┐
+│ TEACHER_DETAILS│       │  ENROLLMENTS │         │   TOPICS    │
+├──────────────┤         ├──────────────┤         ├─────────────┤
+│ id (PK)      │         │ id (PK)      │         │ id (PK)     │
+│ user_id (FK) │         │ student_id FK│         │ unit_id (FK)│
+│ teacher_id   │         │ program_id FK│         │ title       │
+└──────────────┘         │ progress     │         │ video_url   │
+                         └──────────────┘         └─────────────┘
+        </pre>
+      </div>
+      <h3>8.3 Notes on normalization and constraints</h3>
+      <ul>
+        <li><code>ENROLLMENTS</code> enforces a unique constraint on (<code>course_id</code>, <code>student_id</code>) to prevent duplicate enrollments.</li>
+        <li><code>SUBMISSIONS</code> can enforce a unique constraint on (<code>assignment_id</code>, <code>student_id</code>) if only one submission is allowed.</li>
+        <li>Use indexed foreign keys for faster joins.</li>
+      </ul>
+    </section>
+
+    <!-- 9. Authentication and Security -->
+    <section id="security">
+      <h2>9. Authentication and Security</h2>
+      <h3>9.1 Authentication</h3>
+      <ul>
+        <li>Token-based authentication using <strong>JSON Web Tokens (JWT)</strong>.</li>
+        <li>Tokens are transmitted over HTTPS.</li>
+        <li>Token expiry policies are enforced.</li>
+      </ul>
+      <h3>9.2 Password security</h3>
+      <ul>
+        <li>Passwords are hashed using <strong>bcryptjs</strong>.</li>
+        <li>No plain-text passwords are stored.</li>
+      </ul>
+      <h3>9.3 Authorization</h3>
+      <ul>
+        <li><strong>Role-based access control (RBAC)</strong> restricts features by role.</li>
+        <li>Permissions are validated at the API layer.</li>
+      </ul>
+    </section>
+
+    <!-- 10. API Design -->
+    <section id="api">
+      <h2>10. API Design</h2>
+      <p>The backend exposes RESTful endpoints using standard HTTP methods.</p>
+      <h3>10.1 Resource conventions</h3>
+      <ul>
+        <li><code>GET</code> retrieves resources</li>
+        <li><code>POST</code> creates resources</li>
+        <li><code>PUT/PATCH</code> updates resources</li>
+        <li><code>DELETE</code> removes resources</li>
+      </ul>
+      <h3>10.2 Example endpoint map</h3>
+      <table>
+        <thead><tr><th>Module</th><th>Endpoint</th><th>Method</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Auth</td><td>/api/auth/login</td><td>POST</td><td>Authenticate and return JWT</td></tr>
+          <tr><td>Courses</td><td>/api/courses</td><td>GET, POST</td><td>List courses or create course</td></tr>
+          <tr><td>Units</td><td>/api/units/:id</td><td>GET</td><td>Retrieve unit details</td></tr>
+          <tr><td>Assignments</td><td>/api/assignments</td><td>GET, POST</td><td>List or create assignments</td></tr>
+          <tr><td>Submissions</td><td>/api/assignments/:id/submit</td><td>POST</td><td>Submit assignment</td></tr>
+          <tr><td>Live Classes</td><td>/api/live-classes</td><td>POST</td><td>Create WebRTC live session</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 11. Frontend Implementation -->
+    <section id="frontend">
+      <h2>11. Frontend Implementation</h2>
+      <p>The frontend is developed using React.</p>
+      <ul>
+        <li>Monorepo architecture using pnpm workspaces</li>
+        <li>Splitted applications for distinct user roles (admin, teacher, student)</li>
+        <li>Real-time video integration using Agora Web SDK</li>
+        <li>State management and robust data fetching (Axios)</li>
+      </ul>
+    </section>
+
+    <!-- 12. Process Flowcharts (realistic) -->
+    <section id="flowcharts">
+      <h2>12. Process Flowcharts</h2>
+      <h3>12.1 User authentication flow</h3>
+      <div class="mermaid">
+        <pre>
+  ┌──────────┐     ❌          ⏳
+  │  Open    │ ──No→ ┌─────────────┐
+  │  LMS     │       │ Register /  │
+  └────┬─────┘       │ provision   │
+       │Yes          └──────┬──────┘
+       ▼                    │
+  ┌──────────┐              │
+  │ Enter    │ ◄────────────┘
+  │ creds    │
+  └────┬─────┘
+       │ invalid
+       ▼
+  ┌──────────┐  threshold?   ┌─────────┐
+  │  Valid?  │ ────yes─────→ │ Lockout │
+  └────┬─────┘                └─────────┘
+       │ no
+       ▼
+  ┌──────────┐
+  │ Issue JWT│
+  └──────────┘
+        </pre>
+      </div>
+
+      <h3>12.2 Student enrollment flow</h3>
+      <div class="mermaid"><pre> [Student] → Browse → Select → Enrollment? → Yes → Enroll → My Courses</pre></div>
+
+      <h3>12.3 Assignment submission and grading flow</h3>
+      <div class="mermaid"><pre> Student → Open assignment → Upload + submit → API stores → Lecturer grades → Feedback visible</pre></div>
+    </section>
+
+    <!-- 13. Testing Strategy -->
+    <section id="testing"><h2>13. Testing Strategy</h2><ul><li>Unit testing</li><li>Integration testing</li><li>UAT</li></ul></section>
+
+    <!-- 14. Deployment -->
+    <section id="deployment"><h2>14. Deployment</h2><p>Vercel (frontend) + Render (backend) + Supabase (DB)</p></section>
+
+    <!-- 15. Conclusion -->
+    <section id="conclusion"><h2>15. Conclusion</h2><p>The LMS integrates modern stack with clear architecture.</p></section>
+
+    <!-- Appendix -->
+    <section id="glossary"><h2>Appendix A: Glossary</h2><ul><li><strong>LMS:</strong> Learning Management System</li><li><strong>RBAC:</strong> Role-Based Access Control</li></ul></section>
+  </main>
+
+  <footer>
+    <p>Learning Management System — academic project documentation v1.0</p>
+    <p><a href="#top">⬆ back to cover</a></p>
+  </footer>
+</body>
+</html>
